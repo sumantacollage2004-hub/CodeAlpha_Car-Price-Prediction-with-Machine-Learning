@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CarPrice.ML — Machine Learning Price Prediction</title>
+  <meta name="description" content="Predict car prices with machine learning. Download dataset, explore features, and build regression models." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23e8ff3c'/><text y='24' x='4' font-size='22' font-family='monospace'>🚗</text></svg>" />
+</head>
+<body>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ── NAV ── -->
+<nav>
+  <a href="#" class="nav-logo">CAR<span>PRICE</span>.ML</a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#dataset">Dataset</a></li>
+    <li><a href="#workflow">Workflow</a></li>
+    <li><a href="#code">Code</a></li>
+    <li><a href="#preview">Preview</a></li>
+  </ul>
+  <div class="nav-badge"><span class="live-dot"></span>LIVE</div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-accent-line"></div>
+
+  <p class="hero-tag">Machine Learning · Regression · Python</p>
+  <h1 class="hero-title">
+    CAR<br>
+    PRICE<br>
+    <span class="highlight">PREDICT</span><span class="outline">ION</span>
+  </h1>
+
+  <p class="hero-sub">
+    A complete ML pipeline to predict automobile prices using brand goodwill, 
+    horsepower, mileage, engine specs and more — built with Python, Scikit-learn & Pandas.
+  </p>
+
+  <div class="hero-actions">
+    <button class="btn-primary" onclick="downloadCSV()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6"/><path d="M3 20h18"/></svg>
+      Download Dataset
+    </button>
+    <a href="#workflow" class="btn-secondary">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4V8z"/></svg>
+      View Workflow
+    </a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-value"><span data-count="1000">0</span></div>
+      <div class="stat-label">Training Rows</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">14</div>
+      <div class="stat-label">Features</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value">15</div>
+      <div class="stat-label">Car Brands</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-value" id="live-time" style="font-size:1.6rem">—</div>
+      <div class="stat-label">Live System</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES ── -->
+<section class="features-section" id="features">
+  <div class="section-tag reveal">Project Overview</div>
+  <h2 class="section-title reveal">What You'll<br>Build & Learn</h2>
+  <p class="section-desc reveal">A production-ready ML workflow covering every step from raw data ingestion to model deployment insights.</p>
+
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">🗂️</div>
+      <div class="feature-num">01</div>
+      <h3>Data Collection & Engineering</h3>
+      <p>Structured 1,000-row dataset with 14 real-world features including brand goodwill scores, engine specs, fuel type, and KM driven.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔧</div>
+      <div class="feature-num">02</div>
+      <h3>Preprocessing Pipeline</h3>
+      <p>Handle missing values, encode categorical features with LabelEncoder/OneHotEncoder, and normalize numerical inputs with StandardScaler.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🧠</div>
+      <div class="feature-num">03</div>
+      <h3>Regression Modelling</h3>
+      <p>Train and compare Linear Regression, Decision Tree, Random Forest, and Gradient Boosting models to find the best performer.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📊</div>
+      <div class="feature-num">04</div>
+      <h3>Model Evaluation</h3>
+      <p>Evaluate with MAE, RMSE, and R² scores. Generate feature importance plots and actual vs. predicted scatter charts using Matplotlib.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔍</div>
+      <div class="feature-num">05</div>
+      <h3>Feature Importance Analysis</h3>
+      <p>Identify which factors — horsepower, brand, age — drive price the most. Use SHAP values and correlation heatmaps.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🚀</div>
+      <div class="feature-num">06</div>
+      <h3>Real-world Application</h3>
+      <p>Understand how price prediction powers platforms like CarDekho, OLX Autos, and dealer management systems globally.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── DATASET ── -->
+<section class="dataset-section" id="dataset">
+  <div class="section-tag reveal">Dataset Info</div>
+  <h2 class="section-title reveal">1,000 Rows,<br>14 Features</h2>
+  <p class="section-desc reveal">A richly engineered dataset covering 15 global brands, 4 fuel types, and 20 model years — ready for regression tasks.</p>
+
+  <div class="dataset-layout">
+    <!-- Schema Table -->
+    <div class="reveal">
+      <table class="schema-table">
+        <thead>
+          <tr>
+            <th>Column</th>
+            <th>Type</th>
+            <th>Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Car_ID</td><td><span class="type-badge type-num">INT</span></td><td>Unique identifier</td></tr>
+          <tr><td>Brand</td><td><span class="type-badge type-cat">CAT</span></td><td>15 car manufacturers</td></tr>
+          <tr><td>Year</td><td><span class="type-badge type-num">INT</span></td><td>Model year 2005–2024</td></tr>
+          <tr><td>Horsepower_HP</td><td><span class="type-badge type-num">INT</span></td><td>Engine power 60–600 HP</td></tr>
+          <tr><td>Mileage_kmpl</td><td><span class="type-badge type-num">FLOAT</span></td><td>Fuel efficiency 8–35 kmpl</td></tr>
+          <tr><td>Engine_CC</td><td><span class="type-badge type-num">INT</span></td><td>Displacement 800–5000 cc</td></tr>
+          <tr><td>Doors</td><td><span class="type-badge type-num">INT</span></td><td>2, 4, or 5 doors</td></tr>
+          <tr><td>Seats</td><td><span class="type-badge type-num">INT</span></td><td>Seating capacity</td></tr>
+          <tr><td>Fuel_Type</td><td><span class="type-badge type-cat">CAT</span></td><td>Petrol / Diesel / EV / Hybrid</td></tr>
+          <tr><td>Transmission</td><td><span class="type-badge type-cat">CAT</span></td><td>Manual / Auto / CVT / DCT</td></tr>
+          <tr><td>Body_Type</td><td><span class="type-badge type-cat">CAT</span></td><td>Sedan, SUV, Hatchback…</td></tr>
+          <tr><td>KM_Driven</td><td><span class="type-badge type-num">INT</span></td><td>Odometer reading (km)</td></tr>
+          <tr><td>Brand_Goodwill</td><td><span class="type-badge type-num">FLOAT</span></td><td>Brand score 7.2–9.5</td></tr>
+          <tr><td>Price_INR</td><td><span class="type-badge type-tgt">TARGET</span></td><td>Price in Indian Rupees</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Download Card -->
+    <div class="reveal">
+      <div class="download-card">
+        <div class="download-card-header">
+          <div class="icon">📦</div>
+          <div>
+            <h3>car_price_dataset</h3>
+            <p>ready-to-train · pandas-compatible</p>
+          </div>
+        </div>
+
+        <div class="dataset-meta">
+          <div class="meta-item">
+            <div class="meta-val">1K</div>
+            <div class="meta-lbl">Rows</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-val">14</div>
+            <div class="meta-lbl">Columns</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-val">15</div>
+            <div class="meta-lbl">Brands</div>
+          </div>
+          <div class="meta-item">
+            <div class="meta-val">~92K</div>
+            <div class="meta-lbl">File Size</div>
+          </div>
+        </div>
+
+        <div class="download-formats">
+          <div class="format-item">
+            <span class="name">
+              <svg width="14" height="14" fill="none" stroke="#e8ff3c" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+              car_price_dataset.csv
+            </span>
+            <span class="size">~92 KB</span>
+          </div>
+          <div class="format-item">
+            <span class="name">
+              <svg width="14" height="14" fill="none" stroke="#3cffd4" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+              car_price_dataset.json
+            </span>
+            <span class="size">~490 KB</span>
+          </div>
+        </div>
+
+        <button class="btn-download" onclick="downloadCSV()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6"/><path d="M3 20h18"/></svg>
+          Download CSV Dataset
+        </button>
+
+        <button class="btn-download" onclick="downloadJSON()" style="margin-top:0.6rem;background:#1a1a1a;color:var(--accent-3);border:1px solid var(--accent-3);">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6"/><path d="M3 20h18"/></svg>
+          Download JSON Dataset
+        </button>
+
+        <p class="download-note">✦ No sign-up required · Free for academic use</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── WORKFLOW ── -->
+<section class="workflow-section" id="workflow">
+  <div class="section-tag reveal">ML Pipeline</div>
+  <h2 class="section-title reveal">Step-by-Step<br>Workflow</h2>
+  <p class="section-desc reveal">Follow this repeatable pipeline from raw CSV to a trained regression model with full evaluation metrics.</p>
+
+  <div class="workflow-steps">
+    <div class="workflow-step reveal">
+      <div class="step-dot"></div>
+      <div class="step-num">STEP 01</div>
+      <h3>Load & Explore Data</h3>
+      <p>Import CSV with Pandas. Run <code style="color:var(--accent-3);font-family:monospace">.info()</code>, <code style="color:var(--accent-3);font-family:monospace">.describe()</code>, and null checks to understand distributions.</p>
+    </div>
+    <div class="workflow-step reveal">
+      <div class="step-dot"></div>
+      <div class="step-num">STEP 02</div>
+      <h3>Preprocess & Encode</h3>
+      <p>LabelEncode Brand &amp; Body_Type. OneHotEncode Fuel_Type &amp; Transmission. Scale numerics with StandardScaler.</p>
+    </div>
+    <div class="workflow-step reveal">
+      <div class="step-dot"></div>
+      <div class="step-num">STEP 03</div>
+      <h3>Feature Engineering</h3>
+      <p>Add Car_Age from Year, log-transform Price_INR to reduce skew, create HP-per-CC power density ratio.</p>
+    </div>
+    <div class="workflow-step reveal">
+      <div class="step-dot"></div>
+      <div class="step-num">STEP 04</div>
+      <h3>Train/Test Split</h3>
+      <p>80/20 split using <code style="color:var(--accent-3);font-family:monospace">train_test_split</code> with random_state=42 for reproducibility.</p>
+    </div>
+    <div class="workflow-step reveal">
+      <div class="step-dot"></div>
+      <div class="step-num">STEP 05</div>
+      <h3>Train Models</h3>
+      <p>Fit Linear Regression, Random Forest, and Gradient Boosting. Use cross-validation to tune hyperparameters.</p>
+    </div>
+    <div class="workflow-step reveal">
+      <div class="step-dot"></div>
+      <div class="step-num">STEP 06</div>
+      <h3>Evaluate & Visualise</h3>
+      <p>Compute MAE, RMSE, R². Plot feature importances and actual-vs-predicted with Matplotlib &amp; Seaborn.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── CODE PREVIEW ── -->
+<section class="code-section" id="code">
+  <div class="section-tag reveal">Python Code</div>
+  <h2 class="section-title reveal">Ready-to-Run<br>Code Snippets</h2>
+  <p class="section-desc reveal">Copy these Scikit-learn snippets directly into your Jupyter Notebook or .py file and run end-to-end.</p>
+
+  <div class="code-window reveal">
+    <div class="code-topbar">
+      <div class="dot dot-r"></div>
+      <div class="dot dot-y"></div>
+      <div class="dot dot-g"></div>
+      <span class="code-filename">car_price_prediction.py</span>
+    </div>
+    <div class="code-tabs">
+      <button class="code-tab active" data-tab="tab-load">01_load.py</button>
+      <button class="code-tab" data-tab="tab-preprocess">02_preprocess.py</button>
+      <button class="code-tab" data-tab="tab-train">03_train.py</button>
+      <button class="code-tab" data-tab="tab-eval">04_evaluate.py</button>
+    </div>
+
+    <!-- Tab 1: Load -->
+    <div class="code-body active" id="tab-load">
+<pre><span class="cm"># 01 — Load &amp; Explore Dataset</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> seaborn <span class="kw">as</span> sns
+
+<span class="cm"># Load dataset</span>
+df = pd.<span class="fn">read_csv</span>(<span class="str">'car_price_dataset.csv'</span>)
+
+<span class="fn">print</span>(df.<span class="fn">shape</span>)          <span class="cm"># (1000, 14)</span>
+<span class="fn">print</span>(df.<span class="fn">info</span>())
+<span class="fn">print</span>(df.<span class="fn">describe</span>())
+<span class="fn">print</span>(df.<span class="fn">isnull</span>().<span class="fn">sum</span>())  <span class="cm"># Check missing values</span>
+
+<span class="cm"># Price distribution</span>
+plt.<span class="fn">figure</span>(figsize=(<span class="nm">10</span>, <span class="nm">4</span>))
+sns.<span class="fn">histplot</span>(df[<span class="str">'Price_INR'</span>], bins=<span class="nm">40</span>, kde=<span class="nm">True</span>, color=<span class="str">'#e8ff3c'</span>)
+plt.<span class="fn">title</span>(<span class="str">'Car Price Distribution'</span>)
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()
+
+<span class="cm"># Correlation heatmap</span>
+num_cols = df.<span class="fn">select_dtypes</span>(include=<span class="str">'number'</span>)
+plt.<span class="fn">figure</span>(figsize=(<span class="nm">10</span>, <span class="nm">8</span>))
+sns.<span class="fn">heatmap</span>(num_cols.<span class="fn">corr</span>(), annot=<span class="nm">True</span>, fmt=<span class="str">'.2f'</span>, cmap=<span class="str">'YlOrRd'</span>)
+plt.<span class="fn">title</span>(<span class="str">'Feature Correlation Matrix'</span>)
+plt.<span class="fn">show</span>()</pre>
+    </div>
+
+    <!-- Tab 2: Preprocess -->
+    <div class="code-body" id="tab-preprocess">
+<pre><span class="cm"># 02 — Preprocessing &amp; Feature Engineering</span>
+<span class="kw">from</span> sklearn.preprocessing <span class="kw">import</span> LabelEncoder, StandardScaler
+<span class="kw">from</span> sklearn.model_selection <span class="kw">import</span> train_test_split
+
+<span class="cm"># Feature Engineering</span>
+df[<span class="str">'Car_Age'</span>]       = <span class="nm">2024</span> - df[<span class="str">'Year'</span>]
+df[<span class="str">'HP_per_CC'</span>]     = df[<span class="str">'Horsepower_HP'</span>] / df[<span class="str">'Engine_CC'</span>]
+df[<span class="str">'Log_Price'</span>]     = np.<span class="fn">log1p</span>(df[<span class="str">'Price_INR'</span>])
+
+<span class="cm"># Encode categorical features</span>
+le = LabelEncoder()
+<span class="kw">for</span> col <span class="kw">in</span> [<span class="str">'Brand'</span>, <span class="str">'Body_Type'</span>]:
+    df[col] = le.<span class="fn">fit_transform</span>(df[col])
+
+df = pd.<span class="fn">get_dummies</span>(df, columns=[<span class="str">'Fuel_Type'</span>, <span class="str">'Transmission'</span>])
+
+<span class="cm"># Define features &amp; target</span>
+drop_cols = [<span class="str">'Car_ID'</span>, <span class="str">'Price_INR'</span>, <span class="str">'Log_Price'</span>, <span class="str">'Year'</span>]
+X = df.<span class="fn">drop</span>(columns=drop_cols)
+y = df[<span class="str">'Log_Price'</span>]  <span class="cm"># log-transformed target</span>
+
+<span class="cm"># Scale numerical features</span>
+scaler  = StandardScaler()
+num_features = [<span class="str">'Car_Age'</span>,<span class="str">'Horsepower_HP'</span>,<span class="str">'Mileage_kmpl'</span>,
+                <span class="str">'Engine_CC'</span>,<span class="str">'KM_Driven'</span>,<span class="str">'Brand_Goodwill'</span>,<span class="str">'HP_per_CC'</span>]
+X[num_features] = scaler.<span class="fn">fit_transform</span>(X[num_features])
+
+<span class="cm"># Train / Test split  80:20</span>
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=<span class="nm">0.2</span>, random_state=<span class="nm">42</span>
+)
+<span class="fn">print</span>(<span class="str">f"Train: {X_train.shape}  Test: {X_test.shape}"</span>)</pre>
+    </div>
+
+    <!-- Tab 3: Train -->
+    <div class="code-body" id="tab-train">
+<pre><span class="cm"># 03 — Train Multiple Models</span>
+<span class="kw">from</span> sklearn.linear_model  <span class="kw">import</span> LinearRegression
+<span class="kw">from</span> sklearn.tree           <span class="kw">import</span> DecisionTreeRegressor
+<span class="kw">from</span> sklearn.ensemble       <span class="kw">import</span> RandomForestRegressor, GradientBoostingRegressor
+<span class="kw">from</span> sklearn.metrics        <span class="kw">import</span> mean_absolute_error, mean_squared_error, r2_score
+
+models = {
+    <span class="str">"Linear Regression"</span>     : LinearRegression(),
+    <span class="str">"Decision Tree"</span>         : DecisionTreeRegressor(max_depth=<span class="nm">8</span>, random_state=<span class="nm">42</span>),
+    <span class="str">"Random Forest"</span>         : RandomForestRegressor(n_estimators=<span class="nm">200</span>, random_state=<span class="nm">42</span>),
+    <span class="str">"Gradient Boosting"</span>     : GradientBoostingRegressor(n_estimators=<span class="nm">200</span>, random_state=<span class="nm">42</span>),
+}
+
+results = {}
+<span class="kw">for</span> name, model <span class="kw">in</span> models.items():
+    model.<span class="fn">fit</span>(X_train, y_train)
+    preds = model.<span class="fn">predict</span>(X_test)
+    results[name] = {
+        <span class="str">"MAE"</span>  : <span class="fn">round</span>(mean_absolute_error(y_test, preds), <span class="nm">4</span>),
+        <span class="str">"RMSE"</span> : <span class="fn">round</span>(mean_squared_error(y_test, preds) ** <span class="nm">0.5</span>, <span class="nm">4</span>),
+        <span class="str">"R²"</span>   : <span class="fn">round</span>(r2_score(y_test, preds), <span class="nm">4</span>),
+    }
+
+<span class="fn">print</span>(pd.<span class="fn">DataFrame</span>(results).<span class="fn">T</span>.<span class="fn">sort_values</span>(<span class="str">'R²'</span>, ascending=<span class="nm">False</span>))
+<span class="cm"># Expected best:  Gradient Boosting  R² ≈ 0.90+</span></pre>
+    </div>
+
+    <!-- Tab 4: Evaluate -->
+    <div class="code-body" id="tab-eval">
+<pre><span class="cm"># 04 — Evaluate Best Model &amp; Visualise</span>
+best_model = models[<span class="str">"Gradient Boosting"</span>]
+preds      = best_model.<span class="fn">predict</span>(X_test)
+
+<span class="cm"># Convert back from log scale</span>
+y_actual   = np.<span class="fn">expm1</span>(y_test)
+y_pred_real= np.<span class="fn">expm1</span>(preds)
+
+fig, axes = plt.<span class="fn">subplots</span>(<span class="nm">1</span>, <span class="nm">2</span>, figsize=(<span class="nm">14</span>, <span class="nm">5</span>))
+
+<span class="cm"># 1. Actual vs Predicted</span>
+axes[<span class="nm">0</span>].<span class="fn">scatter</span>(y_actual, y_pred_real, alpha=<span class="nm">0.4</span>, color=<span class="str">'#e8ff3c'</span>)
+axes[<span class="nm">0</span>].<span class="fn">plot</span>([y_actual.<span class="fn">min</span>(), y_actual.<span class="fn">max</span>()],
+         [y_actual.<span class="fn">min</span>(), y_actual.<span class="fn">max</span>()], <span class="str">'r--'</span>, lw=<span class="nm">2</span>)
+axes[<span class="nm">0</span>].<span class="fn">set_xlabel</span>(<span class="str">'Actual Price (₹)'</span>)
+axes[<span class="nm">0</span>].<span class="fn">set_ylabel</span>(<span class="str">'Predicted Price (₹)'</span>)
+axes[<span class="nm">0</span>].<span class="fn">set_title</span>(<span class="str">'Actual vs Predicted'</span>)
+
+<span class="cm"># 2. Feature Importance (top 10)</span>
+feat_imp = pd.<span class="fn">Series</span>(best_model.feature_importances_, index=X.<span class="fn">columns</span>)
+feat_imp.<span class="fn">nlargest</span>(<span class="nm">10</span>).<span class="fn">sort_values</span>().<span class="fn">plot</span>(
+    kind=<span class="str">'barh'</span>, ax=axes[<span class="nm">1</span>], color=<span class="str">'#3cffd4'</span>)
+axes[<span class="nm">1</span>].<span class="fn">set_title</span>(<span class="str">'Top 10 Feature Importances'</span>)
+
+plt.<span class="fn">tight_layout</span>()
+plt.<span class="fn">show</span>()
+<span class="fn">print</span>(<span class="str">f"R² Score: {r2_score(y_test, preds):.4f}"</span>)</pre>
+    </div>
+  </div>
+</section>
+
+<!-- ── DATA PREVIEW ── -->
+<section class="preview-section" id="preview">
+  <div class="section-tag reveal">Sample Data</div>
+  <h2 class="section-title reveal">Dataset Preview</h2>
+  <p class="section-desc reveal">First 8 rows of the generated dataset — identical to what you'll download above.</p>
+
+  <div class="table-wrapper reveal">
+    <table class="data-table">
+      <thead><tr id="preview-head"></tr></thead>
+      <tbody id="preview-body"></tbody>
+    </table>
+  </div>
+
+  <div style="display:flex;gap:1rem;margin-top:2rem;" class="reveal">
+    <button class="btn-primary" onclick="downloadCSV()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 3v13M6 11l6 6 6-6"/><path d="M3 20h18"/></svg>
+      Download Full CSV (1,000 rows)
+    </button>
+    <button class="btn-secondary" onclick="downloadJSON()">
+      <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg>
+      Download JSON
+    </button>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-brand">CARPRICE.ML</div>
+  <div class="footer-copy">Built for educational use · 2024 · Scikit-learn Pipeline</div>
+  <div class="footer-tech">
+    <span class="tech-pill">Python 3.x</span>
+    <span class="tech-pill">Pandas</span>
+    <span class="tech-pill">Scikit-learn</span>
+    <span class="tech-pill">Matplotlib</span>
+    <span class="tech-pill">Seaborn</span>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
